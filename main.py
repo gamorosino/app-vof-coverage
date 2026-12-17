@@ -17,7 +17,7 @@ Full pipeline:
 
 Outputs (Brainlife datatype dirs):
   images/   — TDI NIfTI images per hemisphere × group
-  vof/      — cleaned VOF tractograms (.tck) per hemisphere
+  vof/      — neuro/tcks: cleaned VOF per hemisphere in vof/tcks/, listed in vof/tcks.json
 """
 from __future__ import annotations
 
@@ -30,6 +30,8 @@ from pathlib import Path
 
 import nibabel as nib
 import numpy as np
+
+from make_tcks_json import make_tcks_json
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -231,7 +233,8 @@ def main() -> None:
     # Output directories (Brainlife-style)
     # ------------------------------------------------------------------
     images_dir = Path("images")
-    vof_dir    = Path("vof")
+    # The output ID is "vof"; neuro/tcks keeps the bundles in its own tcks/ folder inside it.
+    vof_dir    = Path("vof") / "tcks"
     work_dir   = Path("work")
 
     for d in [images_dir, vof_dir, work_dir]:
@@ -414,6 +417,9 @@ def main() -> None:
         else:
             print(f"[VISCONN] Skipping bilateral average for '{group}' "
                   "(one or both hemispheres missing).")
+
+    if any(vof_dir.glob("*.tck")):
+        make_tcks_json("vof")
 
     print("\n[VISCONN] ✓ Pipeline complete.")
     print("  Tractograms : vof_left/ , vof_right/")

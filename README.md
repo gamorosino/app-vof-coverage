@@ -25,7 +25,7 @@ config.json
            ├─► tckedit -include wp_ventral -include wp_dorsal
            │           -exclude contralateral_hemi ──► {hemi}_vof_raw.tck
            │
-           ├─► clean_vof_like_takemura.py ──► vof/{hemi}_vof.tck
+           ├─► clean_vof_like_takemura.py ──► vof/tcks/{hemi}_vof.tck
            │
            └─ For each group (ventral, dorsal, lo):
                    ├─► vof_map_coverage.py ──► images/{hemi}_vof_{group}_tdi.nii.gz
@@ -83,7 +83,7 @@ The label JSON maps voxel integer values to FreeSurfer-style region names. Regio
 
 | Directory  | Contents                                                    |
 |------------|-------------------------------------------------------------|
-| `vof/`     | Cleaned VOF tractogram per hemisphere: `lh_vof.tck`, `rh_vof.tck` |
+| `vof/`     | `neuro/tcks`: cleaned VOF per hemisphere in `vof/tcks/` (`lh_vof.tck`, `rh_vof.tck`), listed with streamline counts in `vof/tcks.json` |
 | `images/`  | Track-density images (TDI) per hemisphere × group; bilateral coverage CSVs |
 
 ### Coverage CSV columns
